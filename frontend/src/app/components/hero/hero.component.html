@@ -1,0 +1,101 @@
+<section class="hero-section bg-dot-grid" id="hero">
+  <div class="page-container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-intro">
+        {{ i18n.t(copy['heroIntroPrefix']) }}
+        <strong>Wesley Alves Oliveira</strong>
+      </p>
+
+      <p class="hero-credentials">{{ i18n.t(copy['heroCredentials']) }}</p>
+
+      <h1 class="hero-headline">
+        @for (line of specialties; track line.pt; let idx = $index) {
+          @if (idx === 1) {
+            <span><mark class="headline-mark">{{ i18n.t(line) }}</mark></span>
+          } @else {
+            <span>{{ i18n.t(line) }}</span>
+          }
+        }
+      </h1>
+
+      <p class="hero-highlight">{{ i18n.t(copy['heroHighlight']) }}</p>
+
+      <div class="hero-actions">
+        <a
+          [href]="cvPath"
+          target="_blank"
+          rel="noopener noreferrer"
+          pButton
+          [outlined]="true"
+          class="cv-link-btn"
+        >
+          <svg
+            pButtonIcon
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span pButtonLabel>{{ i18n.t(copy['readCv']) }}</span>
+        </a>
+
+        <a
+          [href]="cvPath"
+          download="Curriculo_Wesley_Oliveira.pdf"
+          pButton
+          class="cv-link-btn"
+        >
+          <svg
+            pButtonIcon
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span pButtonLabel>{{ i18n.t(copy['downloadCv']) }}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="portrait-wrap">
+        <div class="portrait-backdrop">
+          @if (!imageError()) {
+            <img
+              [src]="profileImageUrl"
+              alt="Retrato de Wesley Oliveira"
+              class="portrait-img"
+              (error)="onImageError()"
+            />
+          } @else {
+            <div class="portrait-fallback mono" aria-label="Wesley Oliveira">WO</div>
+          }
+        </div>
+
+        <div class="availability-pill mono">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>
+            {{ i18n.lang() === 'pt' ? 'Disponível • São Paulo/SP' : 'Available • São Paulo, BR' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section class="section-block about-section" id="about">
+  <div class="page-container about-grid" appScrollReveal>
+    <div class="about-photo-wrap">
+      <div class="quote-glyph" aria-hidden="true">“</div>
+      <div class="about-avatar">
+        @if (!avatarError()) {
+          <img
+            [src]="profileImageUrl"
+            alt="Wesley Oliveira"
+            (error)="onAvatarError()"
+          />
+        } @else {
+          <span class="mono">WO</span>
+        }
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="about-copy">
+        <h2>{{ i18n.t(copy['aboutHeading']) }}</h2>
+        <p class="mono-italic">{{ i18n.t(copy['aboutParagraph1']) }}</p>
+        <p class="mono-italic">{{ i18n.t(copy['aboutParagraph2']) }}</p>
+        <a href="#hero" class="cv-note mono-italic">
+          {{ i18n.t(copy['aboutCvNote']) }}
+        </a>
+      </div>
+
+      <div class="bento-facts">
+        @for (fact of quickFacts; track fact.label.pt) {
+          <div class="fact-card">
+            <i [class]="fact.icon + ' fact-icon'" aria-hidden="true"></i>
+            <div>
+              <span class="fact-label">{{ i18n.t(fact.label) }}</span>
+              <strong class="fact-value mono">{{ i18n.t(fact.value) }}</strong>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

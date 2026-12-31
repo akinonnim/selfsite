@@ -1,0 +1,121 @@
+.tech-explorer-section {
+  padding-top: 0;
+  padding-bottom: 4.5rem;
+}
+
+.explorer-wrapper {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.explorer-title-row {
+  margin-bottom: 0.65rem;
+}
+
+.explorer-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+:host ::ng-deep .p-tabs {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.explorer-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  padding: 0.5rem 0;
+}
+
+.tech-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  align-content: center;
+}
+
+.tech-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  background: var(--bg-page);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.tech-tile:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.tech-tile.selected {
+  border-color: var(--color-primary);
+  background: var(--color-accent-soft);
+}
+
+.tile-badge {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--radius-xs);
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tile-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.tech-detail-box {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.35rem;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.tech-detail-box h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.tech-detail-box p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 720px) {
+  .explorer-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-icons-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,23 @@
+<section class="section-block services-section" id="services">
+  <div class="page-container" appScrollReveal>
+    <div class="section-title-wrap">
+      <h2 class="section-title">{{ i18n.t(copy['servicesTitle']) }}</h2>
+      <p class="section-lead">{{ i18n.t(copy['servicesLead']) }}</p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.id) {
+        <p-card [styleClass]="service.featured ? 'service-pcard featured' : 'service-pcard'">
+          <div class="service-inner">
+            <i [class]="getPrimeIcon(service.id) + ' service-icon'" aria-hidden="true"></i>
+            <span class="service-cat">{{ i18n.t(service.category) }}</span>
+            <h3>{{ i18n.t(service.title) }}</h3>
+            <p class="mono-italic">{{ i18n.t(service.description) }}</p>
+          </div>
+        </p-card>
+      }
+    </div>
+  </div>
+
+  <div class="diagonal-divider" aria-hidden="true"></div>
+</section>

@@ -1,0 +1,169 @@
+<section class="section-block section-block--alt feedback-section" id="feedback">
+  <div class="page-container feedback-grid" appScrollReveal>
+    <!-- Left Column: PrimeNG Reactive Feedback Form -->
+    <div class="feedback-form-col">
+      <h2>{{ i18n.t(copy['feedbackTitle']) }}</h2>
+
+      @if (feedbackService.lastSubmission(); as submission) {
+        <div class="success-card" role="status">
+          <p-message severity="success" icon="pi pi-check-circle">
+            {{ i18n.t(copy['feedbackSuccessTitle']) }}
+          </p-message>
+          <p>{{ i18n.t(copy['feedbackSuccessBody']) }}</p>
+          <div class="success-actions">
+            <a
+              [href]="feedbackService.buildMailtoUrl(submission)"
+              pButton
+              icon="pi pi-envelope"
+              [label]="i18n.t(copy['openEmailClient'])"
+              class="mailto-btn"
+            ></a>
+            <p-button
+              [outlined]="true"
+              [label]="i18n.t(copy['sendAnother'])"
+              (onClick)="resetFeedback()"
+            />
+          </div>
+        </div>
+      } @else {
+        <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="feedback-form" novalidate>
+          <div class="form-field">
+            <label for="fb-name">{{ i18n.t(copy['feedbackNameLabel']) }}</label>
+            <p-iconfield>
+              <p-inputicon styleClass="pi pi-user" />
+              <input
+                pInputText
+                id="fb-name"
+                type="text"
+                formControlName="name"
+                [placeholder]="i18n.t(copy['feedbackNamePlaceholder'])"
+                [invalid]="feedbackForm.controls.name.touched && feedbackForm.controls.name.invalid"
+                fluid
+              />
+            </p-iconfield>
+            @if (feedbackForm.controls.name.touched && feedbackForm.controls.name.invalid) {
+              <p-message severity="error" variant="simple" size="small">
+                {{ i18n.lang() === 'pt' ? 'Informe seu nome (mínimo 2 caracteres).' : 'Please enter your name (min 2 chars).' }}
+              </p-message>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="fb-email">{{ i18n.t(copy['feedbackEmailLabel']) }}</label>
+            <p-iconfield>
+              <p-inputicon styleClass="pi pi-envelope" />
+              <input
+                pInputText
+                id="fb-email"
+                type="email"
+                formControlName="email"
+                [placeholder]="i18n.t(copy['feedbackEmailPlaceholder'])"
+                [invalid]="feedbackForm.controls.email.touched && feedbackForm.controls.email.invalid"
+                fluid
+              />
+            </p-iconfield>
+            @if (feedbackForm.controls.email.touched && feedbackForm.controls.email.invalid) {
+              <p-message severity="error" variant="simple" size="small">
+                {{ i18n.lang() === 'pt' ? 'Informe um e-mail válido.' : 'Please enter a valid email.' }}
+              </p-message>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="fb-message">{{ i18n.t(copy['feedbackMsgLabel']) }}</label>
+            <textarea
+              pTextarea
+              id="fb-message"
+              rows="4"
+              formControlName="message"
+              [placeholder]="i18n.t(copy['feedbackMsgPlaceholder'])"
+              [invalid]="feedbackForm.controls.message.touched && feedbackForm.controls.message.invalid"
+              fluid
+            ></textarea>
+            @if (feedbackForm.controls.message.touched && feedbackForm.controls.message.invalid) {
+              <p-message severity="error" variant="simple" size="small">
+                {{ i18n.lang() === 'pt' ? 'Escreva uma mensagem com pelo menos 10 caracteres.' : 'Please write at least 10 characters.' }}
+              </p-message>
+            }
+          </div>
+
+          <p-button
+            type="submit"
+            icon="pi pi-send"
+            [label]="i18n.t(copy['feedbackSubmit'])"
+            [fluid]="true"
+          />
+        </form>
+      }
+    </div>
+
+    <!-- Right Column: Follow Me + Top Resources -->
+    <div class="feedback-links-col">
+      <div class="links-block">
+        <div class="links-heading">
+          <h3>{{ i18n.t(copy['followMeTitle']) }}</h3>
+          <span class="mono-italic">{{ i18n.t(copy['followMeSub']) }}</span>
+        </div>
+
+        <ul class="social-list">
+          @for (item of socials; track item.id) {
+            <li>
+              <a
+                [href]="item.href"
+                [attr.target]="item.external ? '_blank' : null"
+                [attr.rel]="item.external ? 'noopener noreferrer' : null"
+                class="social-link"
+              >
+                <span class="social-badge" aria-hidden="true">
+                  @switch (item.id) {
+                    @case ('linkedin') {
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3C4.14 3 3.25 3.89 3.25 5C3.25 6.1 4.14 7 5.25 7C6.35 7 7.25 6.1 7.25 5C7.25 3.89 6.35 3 5.25 3ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.45 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z" />
+                      </svg>
+                    }
+                    @case ('github') {
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.58 2 12.26C2 16.79 4.87 20.63 8.84 21.99C9.34 22.08 9.52 21.77 9.52 21.5C9.52 21.26 9.51 20.45 9.51 19.59C7 20.06 6.35 18.96 6.15 18.38C6.04 18.09 5.55 17.2 5.12 16.96C4.77 16.77 4.27 16.3 5.11 16.29C5.9 16.28 6.46 17.03 6.65 17.34C7.55 18.88 8.99 18.45 9.56 18.18C9.65 17.52 9.91 17.07 10.2 16.81C7.98 16.55 5.66 15.68 5.66 11.78C5.66 10.67 6.05 9.75 6.68 9.04C6.58 8.78 6.23 7.74 6.78 6.34C6.78 6.34 7.62 6.07 9.53 7.38C10.33 7.15 11.18 7.04 12.03 7.04C12.88 7.04 13.73 7.15 14.53 7.38C16.44 6.06 17.28 6.34 17.28 6.34C17.83 7.74 17.48 8.78 17.38 9.04C18.01 9.75 18.4 10.66 18.4 11.78C18.4 15.69 16.07 16.55 13.84 16.81C14.21 17.13 14.53 17.75 14.53 18.72C14.53 20.1 14.52 21.21 14.52 21.5C14.52 21.77 14.7 22.09 15.2 21.99C19.16 20.63 22 16.78 22 12.26C22 6.58 17.52 2 12 2Z" />
+                      </svg>
+                    }
+                    @default {
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    }
+                  }
+                </span>
+                <span>{{ item.handle }}</span>
+              </a>
+
+              @if (item.copyValue) {
+                <p-button
+                  size="small"
+                  [outlined]="true"
+                  [icon]="copied() ? 'pi pi-check' : 'pi pi-copy'"
+                  [label]="copied() ? i18n.t(copy['copied']) : i18n.t(copy['copyEmail'])"
+                  (onClick)="copyEmail(item.copyValue)"
+                />
+              }
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="links-block">
+        <h3 class="resources-title">{{ i18n.t(copy['topResourcesTitle']) }}</h3>
+        <ul class="resources-list">
+          @for (res of resources; track res.id) {
+            <li>
+              <a [href]="res.href" target="_blank" rel="noopener noreferrer">
+                <i class="pi pi-link" aria-hidden="true"></i>
+                {{ i18n.t(res.label) }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

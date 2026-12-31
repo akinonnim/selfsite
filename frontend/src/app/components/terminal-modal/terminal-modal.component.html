@@ -1,0 +1,41 @@
+<p-dialog
+  [visible]="visible()"
+  (visibleChange)="onVisibleChange($event)"
+  (onShow)="onShow()"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  header=">_ akin@portfolio:~"
+  styleClass="terminal-dialog"
+  [style]="{ width: '42rem', maxWidth: '94vw' }"
+>
+  <div class="terminal-window mono">
+    <div class="terminal-output" #termScroll>
+      @for (line of history(); track line.id) {
+        <pre [class]="'term-line term-line--' + line.kind">{{ line.text }}</pre>
+      }
+    </div>
+
+    <form class="terminal-input-row" (ngSubmit)="execute()">
+      <span class="prompt">akin@portfolio:~$</span>
+      <input
+        #termInput
+        type="text"
+        name="cmd"
+        [(ngModel)]="commandInput"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="help"
+        aria-label="Comando do terminal"
+      />
+    </form>
+
+    <div class="quick-cmds">
+      @for (cmd of quickCommands; track cmd) {
+        <button type="button" class="cmd-chip mono" (click)="runQuick(cmd)">
+          {{ cmd }}
+        </button>
+      }
+    </div>
+  </div>
+</p-dialog>
