@@ -1,0 +1,18 @@
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Java / Maven (futuro backend)
+backend/target/
+*.jar
+*.war
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

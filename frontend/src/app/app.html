@@ -1,0 +1,34 @@
+<p-toast position="bottom-right" />
+
+<app-navbar />
+
+<main>
+  <app-hero />
+  <app-about />
+  <app-services />
+  <app-projects />
+  <app-tech-stack />
+  <app-experience />
+  <app-contact />
+</main>
+
+<app-footer />
+
+<p-scrolltop [threshold]="350" aria-label="Voltar ao início">
+  <ng-template #icon>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 10.5L12 3l9 7.5" />
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5" />
+    </svg>
+  </ng-template>
+</p-scrolltop>

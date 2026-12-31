@@ -1,0 +1,173 @@
+<section class="section-block profiles-section" id="profiles">
+  <div class="page-container" appScrollReveal>
+    <div class="section-title-wrap section-title-wrap--left">
+      <h2 class="section-title">{{ i18n.t(copy['profilesTitle']) }}</h2>
+      <p class="section-lead">{{ i18n.t(copy['profilesLead']) }}</p>
+    </div>
+
+    <div class="profiles-grid">
+      @for (profile of profiles; track profile.id) {
+        <p-card styleClass="profile-pcard">
+          <div class="profile-inner">
+            <div class="profile-platform">
+              <i
+                [class]="profile.id === 'github' ? 'pi pi-github' : 'pi pi-linkedin'"
+                aria-hidden="true"
+              ></i>
+              <strong>{{ profile.platform }}</strong>
+            </div>
+
+            <div class="profile-metric">
+              <span class="metric-value">{{ profile.metricValue }}</span>
+              <span class="metric-label">{{ i18n.t(profile.metricLabel) }}</span>
+            </div>
+
+            <div class="profile-footer">
+              <div class="profile-user">
+                @if (!avatarError()) {
+                  <p-avatar
+                    [image]="avatarUrl"
+                    shape="circle"
+                    size="normal"
+                    (onImageError)="onAvatarError()"
+                  />
+                } @else {
+                  <p-avatar label="WO" shape="circle" size="normal" />
+                }
+                <div>
+                  <strong class="handle">{{ profile.handle }}</strong>
+                  <span class="sub-label">{{ i18n.t(profile.subLabel) }}</span>
+                </div>
+              </div>
+
+              <a
+                [href]="profile.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                pButton
+                size="small"
+                class="profile-link-btn"
+              >
+                <span pButtonLabel>{{ i18n.t(copy['viewProfile']) }}</span>
+              </a>
+            </div>
+          </div>
+        </p-card>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section-block experience-section" id="experience">
+  <div class="page-container" appScrollReveal>
+    <div class="section-title-wrap section-title-wrap--left">
+      <h2 class="section-title">{{ i18n.t(copy['experienceTitle']) }}</h2>
+      <p class="section-lead">{{ i18n.t(copy['experienceLead']) }}</p>
+    </div>
+
+    <!-- Connected 5-Step Career Timeline -->
+    <div class="career-timeline" role="tablist" aria-label="Linha do tempo profissional">
+      <div class="timeline-line" aria-hidden="true"></div>
+      @for (exp of experiences; track exp.id; let idx = $index) {
+        <button
+          type="button"
+          class="timeline-node"
+          [class.active]="activeExpIndex() === idx"
+          (click)="selectExperience(idx)"
+        >
+          <span class="node-dot"></span>
+          <span class="node-year mono">{{ exp.yearLabel }}</span>
+          <span class="node-company">{{ exp.company }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="exp-cards-grid">
+      @for (exp of experiences; track exp.id; let idx = $index) {
+        <p-card
+          [styleClass]="activeExpIndex() === idx ? 'quote-pcard highlighted' : 'quote-pcard'"
+          (click)="selectExperience(idx)"
+        >
+          <div class="quote-inner">
+            <div class="quote-top">
+              <span class="mini-quote" aria-hidden="true">“</span>
+              <p class="mono-italic quote-body">{{ i18n.t(exp.summary) }}</p>
+            </div>
+
+            <div class="exp-tags">
+              @for (tech of exp.technologies; track tech) {
+                <p-tag [value]="tech" severity="secondary" />
+              }
+            </div>
+
+            <div class="quote-author">
+              <p-avatar
+                [label]="exp.company.slice(0, 2).toUpperCase()"
+                shape="circle"
+                styleClass="author-avatar"
+              />
+              <div class="author-meta">
+                <strong>{{ i18n.t(exp.role) }}</strong>
+                <span>{{ exp.company }} • {{ i18n.t(exp.period) }} ({{ exp.location }})</span>
+              </div>
+            </div>
+          </div>
+        </p-card>
+      }
+    </div>
+
+    <div class="carousel-dots" role="tablist" aria-label="Destacar experiência">
+      @for (exp of experiences; track exp.id; let idx = $index) {
+        <button
+          type="button"
+          class="dot-btn"
+          [class.active]="activeExpIndex() === idx"
+          (click)="selectExperience(idx)"
+          [attr.aria-label]="exp.company"
+        ></button>
+      }
+    </div>
+
+    <!-- Volunteering & Leadership Strip -->
+    <div class="education-block">
+      <h3 class="education-heading mono">
+        <i class="pi pi-heart" aria-hidden="true"></i>
+        {{ i18n.t(copy['volunteeringTitle']) }}
+      </h3>
+      <div class="education-grid">
+        @for (vol of volunteering; track vol.id) {
+          <div class="edu-card edu-card--sage">
+            <div class="edu-top">
+              <strong>{{ i18n.t(vol.role) }}</strong>
+              <span class="vol-impact mono">{{ i18n.t(vol.impactBadge) }}</span>
+            </div>
+            <p class="edu-degree">{{ vol.organization }} • <span class="mono">{{ i18n.t(vol.period) }}</span></p>
+            <p class="edu-details mono-italic">{{ i18n.t(vol.description) }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Academic Education Strip -->
+    <div class="education-block">
+      <h3 class="education-heading mono">
+        <i class="pi pi-graduation-cap" aria-hidden="true"></i>
+        {{ i18n.t(copy['educationTitle']) }}
+      </h3>
+      <div class="education-grid">
+        @for (edu of education; track edu.id) {
+          <div class="edu-card">
+            <div class="edu-top">
+              <strong>{{ edu.institution }}</strong>
+              <span class="edu-period mono">{{ edu.period }}</span>
+            </div>
+            <p class="edu-degree">{{ i18n.t(edu.degree) }}</p>
+            @if (edu.details) {
+              <p class="edu-details mono-italic">{{ i18n.t(edu.details) }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

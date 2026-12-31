@@ -1,0 +1,300 @@
+<section class="section-block section-block--alt projects-section" id="projects">
+  <div class="page-container" appScrollReveal>
+    <div class="section-title-wrap">
+      <h2 class="section-title">{{ i18n.t(copy['projectsTitle']) }}</h2>
+      <p class="section-lead">{{ i18n.t(copy['projectsLead']) }}</p>
+    </div>
+
+    <!-- PrimeNG Showcase Carousel with visual mini-mockups -->
+    <div class="showcase-wrapper">
+      <p-carousel
+        [value]="projects"
+        [numVisible]="1"
+        [numScroll]="1"
+        [circular]="true"
+      >
+        <ng-template #item let-project>
+          <div class="showcase-slide">
+            <div class="showcase-screen" (click)="openDetails(project)">
+              <div class="screen-topbar">
+                <span></span><span></span><span></span>
+                <small class="mono">{{ i18n.t(project.category) }}</small>
+                @if (project.demoUrl) {
+                  <span class="live-badge mono">● LIVE</span>
+                }
+              </div>
+
+              <div class="screen-body bg-dot-grid">
+                <div class="mockup-stage">
+                  @switch (project.id) {
+                    @case ('epicus-3d') {
+                      <div class="mockup-landing">
+                        <div class="mock-bar"><i></i><i></i><i></i></div>
+                        <div class="mock-3d-body">
+                          <div class="mock-3d-cube" aria-hidden="true">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z" />
+                              <path d="M12 22V11" />
+                              <path d="M20 6.5 12 11 4 6.5" />
+                            </svg>
+                          </div>
+                          <div class="mock-3d-info">
+                            <strong class="mono">EPICUS 3D PRINTS</strong>
+                            <span class="mono">Web &amp; Android • Marketplace</span>
+                            <div class="mock-3d-api mono">POST /api/prints • MongoDB</div>
+                          </div>
+                        </div>
+                      </div>
+                    }
+                    @case ('java-roadmap') {
+                      <div class="mockup-code">
+                        <div><span class="ann">&#64;RestController</span></div>
+                        <div><span class="kw">public class</span> <span class="cls">PortfolioApi</span> &#123;</div>
+                        <div>&nbsp;&nbsp;<span class="ann">&#64;GetMapping</span>(<span class="str">"/api/roadmap"</span>)</div>
+                        <div>&nbsp;&nbsp;<span class="kw">public</span> List&lt;Topic&gt; study() &#123; <span class="kw">return</span> java; &#125;</div>
+                        <div>&#125;</div>
+                      </div>
+                    }
+                    @case ('etec-dsn') {
+                      <div class="mockup-landing">
+                        <div class="mock-bar"><i></i><i></i><i></i></div>
+                        <div class="mock-landing-body">
+                          <div class="mock-hero-box">ETEC EMBU • DESENVOLVIMENTO DE SISTEMAS</div>
+                          <div class="mock-cards-row">
+                            <div class="mock-mini-card">HTML5</div>
+                            <div class="mock-mini-card">CSS3</div>
+                            <div class="mock-mini-card">JS</div>
+                          </div>
+                        </div>
+                      </div>
+                    }
+                    @default {
+                      <div class="mockup-portfolio">
+                        <div class="mock-bar"><i></i><i></i><i></i></div>
+                        <div class="mock-split">
+                          <div class="mock-pane">
+                            <div class="mock-line accent"></div>
+                            <div class="mock-line"></div>
+                            <div class="mock-line sage"></div>
+                            <div class="mock-line short"></div>
+                          </div>
+                          <div class="mock-pane mock-pane--dark">
+                            <div class="mock-line accent"></div>
+                            <div class="mock-line"></div>
+                            <div class="mock-line sage"></div>
+                            <div class="mock-line short"></div>
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  }
+                </div>
+
+                <h3>{{ i18n.t(project.title) }}</h3>
+                <p class="mono-italic">{{ i18n.t(project.subtitle) }}</p>
+                <div class="screen-tags">
+                  @for (tech of project.stack; track tech) {
+                    <p-tag [value]="tech" severity="secondary" />
+                  }
+                </div>
+              </div>
+            </div>
+            <p class="showcase-caption mono-italic">
+              {{ i18n.t(project.thumbnailCaption) }}
+            </p>
+          </div>
+        </ng-template>
+      </p-carousel>
+    </div>
+
+    <!-- Filter bar using PrimeNG Buttons -->
+    <div class="filter-row" role="group" aria-label="Filtrar projetos por tecnologia">
+      <p-button
+        [label]="i18n.t(copy['allProjects']) + ' (' + projects.length + ')'"
+        size="small"
+        [rounded]="true"
+        [outlined]="selectedTech() !== 'all'"
+        (onClick)="setFilter('all')"
+      />
+      @for (tag of availableTags(); track tag) {
+        <p-button
+          [label]="tag"
+          size="small"
+          [rounded]="true"
+          [outlined]="selectedTech() !== tag"
+          (onClick)="setFilter(tag)"
+        />
+      }
+    </div>
+
+    <!-- 2-Column PrimeNG Project Cards -->
+    <div class="projects-grid">
+      @for (project of filteredProjects(); track project.id) {
+        <p-card styleClass="project-pcard">
+          <ng-template #header>
+            <div class="project-preview bg-dot-grid">
+              @switch (project.id) {
+                @case ('epicus-3d') {
+                  <div class="mockup-landing card-mock">
+                    <div class="mock-bar"><i></i><i></i><i></i></div>
+                    <div class="mock-3d-body mock-3d-body--compact">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z" />
+                        <path d="M12 22V11" />
+                        <path d="M20 6.5 12 11 4 6.5" />
+                      </svg>
+                      <span class="mono">EPICUS 3D • Node &amp; Mongo</span>
+                    </div>
+                  </div>
+                }
+                @case ('java-roadmap') {
+                  <div class="mockup-code card-mock">
+                    <div><span class="ann">&#64;SpringBootApplication</span></div>
+                    <div><span class="kw">class</span> <span class="cls">JavaRoadmap</span> &#123; ... &#125;</div>
+                  </div>
+                }
+                @case ('etec-dsn') {
+                  <div class="mockup-landing card-mock">
+                    <div class="mock-bar"><i></i><i></i><i></i></div>
+                    <div class="mock-landing-body">
+                      <div class="mock-hero-box">DSN • ETEC EMBU</div>
+                    </div>
+                  </div>
+                }
+                @default {
+                  <div class="mockup-portfolio card-mock">
+                    <div class="mock-bar"><i></i><i></i><i></i></div>
+                    <div class="mock-split">
+                      <div class="mock-pane">
+                        <div class="mock-line accent"></div>
+                        <div class="mock-line sage"></div>
+                      </div>
+                      <div class="mock-pane mock-pane--dark">
+                        <div class="mock-line accent"></div>
+                        <div class="mock-line sage"></div>
+                      </div>
+                    </div>
+                  </div>
+                }
+              }
+              <div class="preview-meta">
+                <span class="preview-cat mono">{{ i18n.t(project.category) }}</span>
+                @if (project.demoUrl) {
+                  <span class="live-badge mono">● LIVE</span>
+                }
+              </div>
+            </div>
+          </ng-template>
+
+          <div class="project-content">
+            <div class="project-mini-tags">
+              @for (tech of project.stack; track tech) {
+                <p-tag [value]="tech" severity="secondary" />
+              }
+            </div>
+
+            <h3>{{ i18n.t(project.title) }}</h3>
+            <span class="project-subtitle">{{ i18n.t(project.subtitle) }}</span>
+            <p class="project-desc">{{ i18n.t(project.description) }}</p>
+
+            <div class="project-actions">
+              <a
+                [href]="project.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                pButton
+                class="full-link-btn"
+              >
+                <i pButtonIcon class="pi pi-github"></i>
+                <span pButtonLabel>{{ i18n.t(copy['githubRepo']) }}</span>
+              </a>
+
+              <div class="secondary-actions">
+                @if (project.demoUrl) {
+                  <a
+                    [href]="project.demoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    pButton
+                    [outlined]="true"
+                    size="small"
+                    class="sec-link-btn"
+                  >
+                    <i pButtonIcon class="pi pi-external-link"></i>
+                    <span pButtonLabel>{{ i18n.t(copy['viewDemo']) }}</span>
+                  </a>
+                }
+                <p-button
+                  [outlined]="true"
+                  size="small"
+                  icon="pi pi-search"
+                  [label]="i18n.t(copy['viewDetails'])"
+                  styleClass="sec-btn"
+                  (onClick)="openDetails(project)"
+                />
+              </div>
+            </div>
+          </div>
+        </p-card>
+      }
+    </div>
+  </div>
+
+  <!-- PrimeNG Dialog Modal -->
+  <p-dialog
+    [visible]="dialogVisible()"
+    (visibleChange)="onDialogVisibleChange($event)"
+    [modal]="true"
+    [dismissableMask]="true"
+    [draggable]="false"
+    [style]="{ width: '34rem', maxWidth: '92vw' }"
+    [header]="activeProject() ? i18n.t(activeProject()!.title) : ''"
+  >
+    @if (activeProject(); as project) {
+      <div class="dialog-body">
+        <p class="modal-desc">{{ i18n.t(project.description) }}</p>
+
+        <div class="modal-highlights">
+          <h4>{{ i18n.t(copy['projectHighlightsTitle']) }}</h4>
+          <ul class="mono-italic">
+            @for (item of project.highlights; track item.pt) {
+              <li>{{ i18n.t(item) }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="project-mini-tags">
+          @for (tech of project.stack; track tech) {
+            <p-tag [value]="tech" severity="secondary" />
+          }
+        </div>
+
+        <div class="modal-footer">
+          @if (project.demoUrl) {
+            <a
+              [href]="project.demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              pButton
+              class="dialog-link-btn"
+            >
+              <i pButtonIcon class="pi pi-external-link"></i>
+              <span pButtonLabel>{{ i18n.t(copy['viewDemo']) }}</span>
+            </a>
+          }
+          <a
+            [href]="project.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            pButton
+            [outlined]="true"
+            class="dialog-link-btn"
+          >
+            <i pButtonIcon class="pi pi-github"></i>
+            <span pButtonLabel>{{ i18n.t(copy['githubRepo']) }}</span>
+          </a>
+        </div>
+      </div>
+    }
+  </p-dialog>
+</section>

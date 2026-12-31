@@ -1,0 +1,132 @@
+<div class="top-utility">
+  <div class="page-container top-utility-inner">
+    <span class="status-text mono">
+      <span class="status-dot" aria-hidden="true"></span>
+      {{ i18n.t(copy['topStatus']) }}
+    </span>
+
+    <div class="utility-controls">
+      <p-button
+        label=">_"
+        size="small"
+        severity="secondary"
+        [text]="true"
+        (onClick)="openTerminal()"
+        aria-label="Abrir modo terminal interativo"
+        title="Modo Terminal"
+      />
+      <p-button
+        [label]="i18n.lang().toUpperCase()"
+        size="small"
+        severity="secondary"
+        [text]="true"
+        (onClick)="i18n.toggle()"
+        [attr.aria-label]="i18n.lang() === 'pt' ? 'Switch to English' : 'Mudar para Português'"
+      />
+      <p-button
+        [icon]="themeService.theme() === 'light' ? 'pi pi-moon' : 'pi pi-sun'"
+        size="small"
+        severity="secondary"
+        [text]="true"
+        [rounded]="true"
+        (onClick)="themeService.toggle()"
+        [attr.aria-label]="themeService.theme() === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'"
+      />
+    </div>
+  </div>
+</div>
+
+<header class="site-header" [class.scrolled]="isScrolled()">
+  <div class="reading-progress" [style.width.%]="scrollProgress()" aria-hidden="true"></div>
+
+  <div class="page-container header-inner">
+    <a href="#hero" class="brand" (click)="closeDrawer()">
+      <img src="img/onnim.png" alt="" class="brand-logo" />
+      <span class="brand-wordmark">AKIN<span class="brand-dot">.DEV</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <ul>
+        @for (item of navItems; track item.id) {
+          <li>
+            <a
+              [href]="'#' + item.id"
+              [class.current]="activeSection() === item.id"
+            >
+              {{ i18n.t(item.label) }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <a
+        href="#feedback"
+        pButton
+        [outlined]="true"
+        size="small"
+        class="contact-link-btn"
+      >
+        <i pButtonIcon class="pi pi-comments"></i>
+        <span pButtonLabel>{{ i18n.t(copy['contactBtn']) }}</span>
+      </a>
+
+      <p-button
+        icon="pi pi-bars"
+        [outlined]="true"
+        size="small"
+        class="mobile-menu-btn"
+        (onClick)="openDrawer()"
+        aria-label="Abrir menu de navegação"
+      />
+    </div>
+  </div>
+</header>
+
+<p-drawer
+  [visible]="drawerVisible()"
+  (visibleChange)="drawerVisible.set($event)"
+  position="right"
+  header="AKIN.DEV"
+>
+  <nav class="drawer-nav" aria-label="Menu mobile">
+    <ul>
+      @for (item of navItems; track item.id) {
+        <li>
+          <a
+            [href]="'#' + item.id"
+            [class.current]="activeSection() === item.id"
+            (click)="closeDrawer()"
+          >
+            {{ i18n.t(item.label) }}
+          </a>
+        </li>
+      }
+      <li>
+        <p-button
+          label=">_ Modo Terminal"
+          [outlined]="true"
+          styleClass="drawer-cta"
+          (onClick)="closeDrawer(); openTerminal()"
+        />
+      </li>
+      <li>
+        <a
+          href="#feedback"
+          pButton
+          class="drawer-cta"
+          (click)="closeDrawer()"
+        >
+          <i pButtonIcon class="pi pi-comments"></i>
+          <span pButtonLabel>{{ i18n.t(copy['contactBtn']) }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</p-drawer>
+
+<app-terminal-modal
+  [visible]="terminalVisible()"
+  (visibleChange)="terminalVisible.set($event)"
+/>
